@@ -1,0 +1,35 @@
+<mat-toolbar>
+  <span>Linserin/?im</span>
+  <span class="spacer"></span>
+  <button mat-icon-button [matMenuTriggerFor]="themeMenu" aria-label="Appearance settings">
+    <mat-icon fontSet="material-symbols-outlined">palette</mat-icon>
+  </button>
+  <mat-menu #themeMenu="matMenu">
+    <div class="menu-section" (click)="$event.stopPropagation()">
+      <mat-slide-toggle [checked]="isLight()" (change)="setLight($event.checked)">
+        Light
+      </mat-slide-toggle>
+    </div>
+    <div class="menu-section" (click)="$event.stopPropagation()">
+      <span class="menu-label">Background vibrancy</span>
+      <mat-slider min="0" max="100" step="5">
+        <input
+          matSliderThumb
+          [value]="vibrancy()"
+          (valueChange)="setVibrancy($event)"
+          aria-label="Background vibrancy"
+        />
+      </mat-slider>
+    </div>
+    <div class="menu-divider"></div>
+    <span class="menu-label menu-title">Theme</span>
+    @for (option of themes; track option.id) {
+      <button mat-menu-item (click)="selectTheme(option.id)">
+        <span>{{ option.label }}</span>
+        @if (option.id === theme()) {
+          <mat-icon class="menu-check" fontSet="material-symbols-outlined">check</mat-icon>
+        }
+      </button>
+    }
+  </mat-menu>
+</mat-toolbar>

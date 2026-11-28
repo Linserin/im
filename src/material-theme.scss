@@ -7,6 +7,14 @@
 
 html {
   height: 100%;
+
+  // Default to a light color scheme. Toggling the `theme-dark` class switches
+  // all of the `light-dark()` system color tokens to their dark variants.
+  color-scheme: light;
+
+  // Background tint applied by the toolbar's vibrancy control.
+  --app-bg-tint: 8%;
+
   @include mat.theme(
     (
       color: (
@@ -19,20 +27,63 @@ html {
   );
 }
 
-body {
-  // Default the application to a light color theme. This can be changed to
-  // `dark` to enable the dark color theme, or to `light dark` to defer to the
-  // user's system settings.
-  color-scheme: light;
+html.theme-dark {
+  color-scheme: dark;
+}
 
+// Theme options selectable from the toolbar. Each class overrides the
+// system-level color tokens emitted above while keeping the same typography
+// and density.
+html.theme-rose-red {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$rose-palette,
+        tertiary: mat.$red-palette,
+      ),
+    )
+  );
+}
+
+html.theme-azure-blue {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+    )
+  );
+}
+
+html.theme-cyan-orange {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$cyan-palette,
+        tertiary: mat.$orange-palette,
+      ),
+    )
+  );
+}
+
+body {
   // Set a default background, font and text colors for the application using
   // Angular Material's system-level CSS variables. Learn more about these
   // variables at https://material.angular.dev/guide/system-variables
-  background-color: var(--mat-sys-surface);
+  background-color: color-mix(
+    in oklch,
+    var(--mat-sys-surface) calc(100% - var(--app-bg-tint, 0%)),
+    var(--mat-sys-primary)
+  );
   color: var(--mat-sys-on-surface);
   font: var(--mat-sys-body-medium);
 
   // Reset the user agent margin.
   margin: 0;
   height: 100%;
+
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }

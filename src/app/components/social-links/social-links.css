@@ -1,0 +1,18 @@
+.social-card {
+  min-width: 290px;
+}
+
+.social-links {
+  display: flex;
+  align-items: center;
+  gap: 0.73rem;
+}
+
+.social-links path {
+  transition: fill 0.3s ease;
+  fill: var(--mat-sys-on-surface-variant, #666);
+}
+
+.social-links a:hover svg path {
+  fill: var(--mat-sys-primary, #111);
+}
