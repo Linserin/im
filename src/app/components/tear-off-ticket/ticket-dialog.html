@@ -1,0 +1,61 @@
+<h2 mat-dialog-title>
+  <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">confirmation_number</mat-icon>
+  Customize ticket
+</h2>
+
+<mat-dialog-content class="dialog-content">
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Title</mat-label>
+    <input matInput [formField]="ticketForm.title" placeholder="Linserin Yang" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Address</mat-label>
+    <input matInput [formField]="ticketForm.address" placeholder="Shanghai, China" />
+  </mat-form-field>
+
+  <div class="date-section">
+    <span class="section-label">Date</span>
+    <mat-radio-group class="date-mode" [formField]="ticketForm.dateMode">
+      <mat-radio-button value="today">Today</mat-radio-button>
+      <mat-radio-button value="custom">Custom</mat-radio-button>
+    </mat-radio-group>
+
+    @if (model().dateMode === 'custom') {
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Custom date</mat-label>
+        <input matInput type="date" [formField]="ticketForm.customDate" />
+      </mat-form-field>
+    }
+
+    <p class="date-preview">Shown as {{ previewDate() }}</p>
+  </div>
+
+  <div class="section-label">Stub</div>
+
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Stub text</mat-label>
+    <input matInput [formField]="ticketForm.stubLabel" placeholder="ADMIT ONE" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Ticket number</mat-label>
+    <input
+      matInput
+      inputmode="numeric"
+      [formField]="ticketForm.stubNumber"
+      placeholder="12345"
+    />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline" subscriptSizing="dynamic">
+    <mat-label>QR code content</mat-label>
+    <textarea matInput rows="2" [formField]="ticketForm.qrContent"></textarea>
+    <mat-hint>Leave empty to hide the QR code.</mat-hint>
+  </mat-form-field>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button type="button" mat-dialog-close>Cancel</button>
+  <button mat-flat-button type="button" [disabled]="!canApply()" (click)="apply()">Apply</button>
+</mat-dialog-actions>

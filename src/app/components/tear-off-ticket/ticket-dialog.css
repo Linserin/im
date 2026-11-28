@@ -1,0 +1,48 @@
+h2[mat-dialog-title] {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+h2[mat-dialog-title] mat-icon {
+  color: var(--mat-sys-primary);
+}
+
+.dialog-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding-top: 0.35rem;
+}
+
+mat-form-field {
+  width: 100%;
+}
+
+.section-label {
+  color: var(--mat-sys-primary);
+  font: var(--mat-sys-label-medium);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.date-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.85rem;
+  border: 1px solid var(--mat-sys-outline-variant);
+  border-radius: 12px;
+  background: color-mix(in oklch, var(--mat-sys-primary) 5%, transparent);
+}
+
+.date-mode {
+  display: flex;
+  gap: 1.25rem;
+}
+
+.date-preview {
+  margin: 0;
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-body-small);
+}

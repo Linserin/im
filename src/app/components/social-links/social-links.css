@@ -1,5 +1,35 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
 .social-card {
   min-width: 290px;
+}
+
+.clock-card {
+  min-width: 290px;
+}
+
+.clock {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.clock-zone {
+  color: var(--mat-sys-on-surface-variant);
+  font: var(--mat-sys-label-medium);
+  letter-spacing: 0.04em;
+}
+
+.clock-time {
+  color: var(--mat-sys-primary);
+  font: var(--mat-sys-title-medium);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
 }
 
 .social-links {

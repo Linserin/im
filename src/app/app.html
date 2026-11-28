@@ -1,15 +1,22 @@
+<div class="app-background" aria-hidden="true"></div>
+
 <app-toolbar />
 
 <main>
-  <div class="content">
-    <div class="left-side">
-      <app-about-card />
-    </div>
-    <div class="divider" role="separator" aria-label="Divider"></div>
-    <div class="right-side">
-      <app-social-links />
+  <div class="page">
+    <div class="content">
+      <div class="left-side">
+        <app-about-card />
+      </div>
+      <div class="divider" role="separator" aria-label="Divider"></div>
+      <div class="right-side">
+        <app-social-links />
+      </div>
     </div>
 
+    @if (ticketStore.visible()) {
+      <app-tear-off-ticket />
+    }
   </div>
 </main>
 

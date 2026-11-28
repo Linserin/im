@@ -1,0 +1,63 @@
+<div class="ticket-stage">
+  <div class="ticket" [class.is-torn]="torn()">
+    <div class="ticket-body">
+      <div class="ticket-header">
+        <span class="ticket-eyebrow">Boarding pass</span>
+        <span class="ticket-date">{{ store.formattedDate() }}</span>
+      </div>
+
+      <h2 class="ticket-title">{{ data().title }}</h2>
+
+      <p class="ticket-address">
+        <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">location_on</mat-icon>
+        <span>{{ data().address }}</span>
+      </p>
+
+      <div class="barcode" aria-hidden="true"></div>
+    </div>
+
+    <div class="perforation" aria-hidden="true"></div>
+
+    <button
+      type="button"
+      class="ticket-stub"
+      [class.is-dragging]="dragging()"
+      [style.transform]="stubTransform()"
+      (pointerdown)="startDrag($event)"
+      (pointermove)="moveDrag($event)"
+      (pointerup)="endDrag($event)"
+      (pointercancel)="cancelDrag($event)"
+      (click)="toggleTear()"
+      [attr.aria-pressed]="torn()"
+      [attr.aria-label]="torn() ? 'Reattach ticket stub' : 'Tear off ticket stub'"
+    >
+      <span class="stub-details">
+        <span class="stub-label">{{ data().stubLabel }}</span>
+        <span class="stub-no">No. {{ data().stubNumber }}</span>
+      </span>
+
+      <span class="stub-qr">
+        @if (qr().size > 0) {
+          <svg
+            [attr.viewBox]="qr().viewBox"
+            role="img"
+            aria-label="Ticket QR code"
+            shape-rendering="crispEdges"
+          >
+            <rect width="100%" height="100%" fill="#ffffff" />
+            <path [attr.d]="qr().path" fill="#000000" />
+          </svg>
+        } @else {
+          <span class="qr-empty">No QR</span>
+        }
+      </span>
+    </button>
+  </div>
+
+  <p class="ticket-hint">
+    <mat-icon fontSet="material-symbols-outlined" aria-hidden="true">
+      {{ torn() ? 'restart_alt' : 'content_cut' }}
+    </mat-icon>
+    <span>{{ torn() ? 'Click the stub to reattach it.' : 'Click or drag the stub to tear it off.' }}</span>
+  </p>
+</div>

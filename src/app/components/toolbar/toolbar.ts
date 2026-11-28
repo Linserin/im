@@ -1,11 +1,14 @@
 import { DOCUMENT, isPlatformBrowser } from '@angular/common';
 import { Component, PLATFORM_ID, inject, signal } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
+import { MatDialog } from '@angular/material/dialog';
 import { MatIconModule } from '@angular/material/icon';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatSliderModule } from '@angular/material/slider';
 import { MatSlideToggleModule } from '@angular/material/slide-toggle';
 import { MatToolbarModule } from '@angular/material/toolbar';
+import { TicketDialog } from '../tear-off-ticket/ticket-dialog';
+import { TicketData, TicketStore } from '../tear-off-ticket/ticket-store';
 
 type ThemeId = 'rose-red' | 'azure-blue' | 'cyan-orange';
 
@@ -36,6 +39,8 @@ const MAX_BACKGROUND_TINT = 40;
 export class Toolbar {
   private readonly document = inject(DOCUMENT);
   private readonly isBrowser = isPlatformBrowser(inject(PLATFORM_ID));
+  private readonly dialog = inject(MatDialog);
+  protected readonly ticketStore = inject(TicketStore);
 
   protected readonly themes: readonly ThemeOption[] = [
     { id: 'rose-red', label: 'Rose & Red' },
@@ -84,6 +89,31 @@ export class Toolbar {
     if (this.isBrowser) {
       localStorage.setItem(VIBRANCY_STORAGE_KEY, String(this.vibrancy()));
     }
+  }
+
+  protected openTicketDialog(): void {
+    const dialogRef = this.dialog.open<TicketDialog, TicketData, TicketData>(TicketDialog, {
+      data: this.ticketStore.data(),
+      width: '440px',
+      maxWidth: '92vw',
+      maxHeight: '90dvh',
+      autoFocus: 'first-tabbable',
+      restoreFocus: true,
+    });
+
+    dialogRef.afterClosed().subscribe((result) => {
+      if (result) {
+        this.ticketStore.update(result);
+      }
+    });
+  }
+
+  protected toggleTicketTear(): void {
+    this.ticketStore.toggleTorn();
+  }
+
+  protected resetTicket(): void {
+    this.ticketStore.reset();
   }
 
   private applyTheme(id: ThemeId): void {

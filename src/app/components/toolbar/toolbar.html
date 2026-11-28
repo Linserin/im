@@ -11,6 +11,14 @@
       </mat-slide-toggle>
     </div>
     <div class="menu-section" (click)="$event.stopPropagation()">
+      <mat-slide-toggle
+        [checked]="ticketStore.visible()"
+        (change)="ticketStore.setVisible($event.checked)"
+      >
+        Show ticket
+      </mat-slide-toggle>
+    </div>
+    <div class="menu-section" (click)="$event.stopPropagation()">
       <span class="menu-label">Background vibrancy</span>
       <mat-slider min="0" max="100" step="5">
         <input
@@ -31,5 +39,24 @@
         }
       </button>
     }
+  </mat-menu>
+  <button mat-icon-button [matMenuTriggerFor]="moreMenu" aria-label="More actions">
+    <mat-icon fontSet="material-symbols-outlined">more_vert</mat-icon>
+  </button>
+  <mat-menu #moreMenu="matMenu">
+    <button mat-menu-item (click)="openTicketDialog()">
+      <mat-icon fontSet="material-symbols-outlined">confirmation_number</mat-icon>
+      <span>Customize ticket</span>
+    </button>
+    <button mat-menu-item (click)="toggleTicketTear()">
+      <mat-icon fontSet="material-symbols-outlined">
+        {{ ticketStore.torn() ? 'restart_alt' : 'content_cut' }}
+      </mat-icon>
+      <span>{{ ticketStore.torn() ? 'Reattach ticket' : 'Tear off ticket' }}</span>
+    </button>
+    <button mat-menu-item (click)="resetTicket()">
+      <mat-icon fontSet="material-symbols-outlined">undo</mat-icon>
+      <span>Reset ticket</span>
+    </button>
   </mat-menu>
 </mat-toolbar>
