@@ -67,6 +67,27 @@ html.theme-cyan-orange {
   );
 }
 
+// Trans flag theme (blue #5BCEFA, pink #F5A9B8, white #FFFFFF). Uses the Azure
+// & Blue palette, with a trans-colored decorative background supplied by
+// `bkg-trans.svg` instead of the standard primary/tertiary gradient.
+html.theme-mtf {
+  @include mat.theme(
+    (
+      color: (
+        primary: mat.$azure-palette,
+        tertiary: mat.$blue-palette,
+      ),
+    )
+  );
+}
+
+html.theme-mtf .app-background {
+  background: url('/bkg-trans.svg') center / cover no-repeat;
+  -webkit-mask-image: none;
+  mask-image: none;
+  opacity: 0.55;
+}
+
 body {
   // Set a default background, font and text colors for the application using
   // Angular Material's system-level CSS variables. Learn more about these

@@ -10,7 +10,7 @@ import { MatToolbarModule } from '@angular/material/toolbar';
 import { TicketDialog } from '../tear-off-ticket/ticket-dialog';
 import { TicketData, TicketStore } from '../tear-off-ticket/ticket-store';
 
-type ThemeId = 'rose-red' | 'azure-blue' | 'cyan-orange';
+type ThemeId = 'rose-red' | 'azure-blue' | 'cyan-orange' | 'mtf';
 
 interface ThemeOption {
   id: ThemeId;
@@ -46,6 +46,7 @@ export class Toolbar {
     { id: 'rose-red', label: 'Rose & Red' },
     { id: 'azure-blue', label: 'Azure & Blue' },
     { id: 'cyan-orange', label: 'Cyan & Orange' },
+    { id: 'mtf', label: 'Trans Pride' },
   ];
 
   protected readonly theme = signal<ThemeId>('rose-red');
