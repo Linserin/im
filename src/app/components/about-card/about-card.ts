@@ -10,5 +10,5 @@ import { MatProgressBarModule } from '@angular/material/progress-bar';
   imports: [MatCardModule, MatChipsModule, MatProgressBarModule],
 })
 export class AboutCard {
-  longText = `Open Source enthusiast, coding with love.`;
+  longText = `Open Source enthusiast, Coding with ♥️ | Building and Exploring.`;
 }

@@ -58,9 +58,14 @@ main {
 
 .content {
   display: flex;
+  align-items: stretch;
   justify-content: space-around;
   width: 100%;
   max-width: 700px;
+}
+
+.left-side {
+  display: flex;
 }
 
 .divider {

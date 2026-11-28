@@ -25,18 +25,7 @@
   width: 100%;
   border: 1px solid var(--mat-sys-outline-variant);
   border-radius: 18px;
-  background:
-    radial-gradient(
-      circle at 10% 8%,
-      color-mix(in oklch, var(--mat-sys-primary) 18%, transparent),
-      transparent 40%
-    ),
-    radial-gradient(
-      circle at 92% 92%,
-      color-mix(in oklch, var(--mat-sys-tertiary) 16%, transparent),
-      transparent 44%
-    ),
-    var(--mat-sys-surface-container-low);
+  background: var(--mat-sys-surface);
   color: var(--mat-sys-on-surface);
 }
 

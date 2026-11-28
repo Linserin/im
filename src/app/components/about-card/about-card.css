@@ -1,5 +1,15 @@
+:host {
+  display: flex;
+  flex-direction: column;
+}
+
 .example-card {
   min-width: 200px;
+  flex: 1;
+}
+
+.example-card mat-card-content {
+  flex: 1;
 }
 
 .example-card-footer {
