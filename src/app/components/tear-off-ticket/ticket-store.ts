@@ -91,7 +91,7 @@ export class TicketStore {
 
   readonly data = this.dataState.asReadonly();
   readonly torn = signal(false);
-  readonly visible = signal(true);
+  readonly visible = signal(false);
 
   readonly formattedDate = computed(() => {
     const ticket = this.data();
