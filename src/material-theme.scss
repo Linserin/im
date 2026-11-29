@@ -5,6 +5,8 @@
 // custom components at https://material.angular.dev/guide/theming
 @use '@angular/material' as mat;
 
+$app-font-family: ('Roboto', 'Helvetica Neue', Arial, sans-serif);
+
 html {
   height: 100%;
 
@@ -15,13 +17,22 @@ html {
   // Background tint applied by the toolbar's vibrancy control.
   --app-bg-tint: 8%;
 
+  // Apply the same family that Material's typography tokens use.
+  font-family: $app-font-family;
+
   @include mat.theme(
     (
       color: (
         primary: mat.$rose-palette,
         tertiary: mat.$red-palette,
       ),
-      typography: Roboto,
+      typography: (
+        plain-family: $app-font-family,
+        brand-family: $app-font-family,
+        regular-weight: 400,
+        medium-weight: 500,
+        bold-weight: 700,
+      ),
       density: 0,
     )
   );

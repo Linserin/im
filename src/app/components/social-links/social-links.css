@@ -8,11 +8,11 @@
   min-width: 290px;
 }
 
-.social-intro {
-  margin: 0;
+mat-card-subtitle.social-intro {
+  margin-top: 0.5rem;
 }
 
-.social-card-footer {
+.social-card-actions {
   padding: 16px;
 }
 
