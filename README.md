@@ -30,13 +30,19 @@ ng generate --help
 
 ## Building
 
-To build the project run:
+The site is statically generated at build time. To build it, run:
 
 ```bash
-ng build
+pnpm build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+The deployable output is written to `dist/im/browser/`, which contains a
+pre-rendered `index.html` plus hashed JS/CSS assets. Upload that directory to
+any static host (GitHub Pages, Netlify, Cloudflare Pages, an object storage
+bucket, and so on). No Node server is required.
+
+If you later add client-side routes, configure your host to fall back to
+`index.html` for unknown paths.
 
 ## Running unit tests
 
